@@ -20,7 +20,7 @@ facts:
   - 软件缺陷
   duration: 状态页 impact=minor。官方窗口 2026-11-05 18:02 UTC 至 2026-11-19 18:05 UTC（11-06 02:02 至 11-20 02:05 Asia/Shanghai），约 14 天。这是缺陷存活并影响会话续期的时间，不是持续全站登录失败。受影响会话或用户数量：报告未说明。
   scope: 部分浏览器用户即使一直在使用 GitHub，仍会在会话初始到期时被要求重新登录。缺陷从 11 月 5 日持续到 19 日。
-  mitigation: GitHub 部署修复后，新建会话恢复正常续期。已经超过初始期限的旧会话仍可能要求用户再登录一次。
+  mitigation: GitHub 判断，11 月 19 日 05:23 UTC 后创建的会话可以正常续期。此前签发且已过初始期限的会话仍可能要求再登录一次。团队计划监测续期活动是否异常减少，以便在用户陆续登出前发现同类缺陷。
 ---
 <article class="post report">
   <header class="post-header">
@@ -31,7 +31,7 @@ facts:
   <div class="post-content">
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
-    <p>GitHub 部署修复后，新建会话恢复正常续期。已经超过初始期限的旧会话仍可能要求用户再登录一次。</p>
+    <p>GitHub 判断，11 月 19 日 05:23 UTC 后创建的会话可以正常续期。此前签发且已过初始期限的会话仍可能要求再登录一次。团队计划监测续期活动是否异常减少，以便在用户陆续登出前发现同类缺陷。</p>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
