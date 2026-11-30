@@ -34,6 +34,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队修复登录缺陷、禁用受影响账号，轮换生产凭据及由 GitBook 管理的客户密钥，并作废相应 API 令牌。账单信息和密码未列入此次泄露范围。</p>
+    <section>
+      <h2>修复登录与收回既有访问的时间差</h2>
+      <p>19:58 UTC，团队修复登录缺陷；20:32，停用受影响账号并主动下线应用。修复登录入口后，既有凭据仍须逐项轮换、撤销，团队在停服期间处理了生产账号和托管的客户密钥。</p>
+      <p>调查将已观察到的活动与一名客户关联。通知范围按生产凭据能够访问的数据确定，因此比已观察到的活动范围更广。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
