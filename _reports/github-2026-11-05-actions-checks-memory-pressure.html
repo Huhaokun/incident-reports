@@ -20,7 +20,7 @@ facts:
   - 容量/资源耗尽
   duration: '状态页 impact: minor。官方窗口约 18 分钟（16:39–16:57 UTC）。峰值约 3% 的 workflow 无法入队，约 0.21% 的进行中 runs 失败。'
   scope: 18 分钟内，部分 GitHub Actions 和 Checks 工作流无法启动。峰值约 3% 的工作流无法入队，约 0.21% 的运行中工作流失败。
-  mitigation: 团队对受影响数据库主机执行故障转移，随后增加集群内存。限制大型查询并发仍是后续工作。
+  mitigation: 16:39 至 16:57 UTC，团队通过切换受影响的数据库主机恢复服务。事后已经增加内存容量，大型查询的并发限制仍在计划中：前者增加能容纳的在途数据，后者约束同时占用内存的查询数量。
 ---
 <article class="post report">
   <header class="post-header">
@@ -31,7 +31,7 @@ facts:
   <div class="post-content">
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
-    <p>团队对受影响数据库主机执行故障转移，随后增加集群内存。限制大型查询并发仍是后续工作。</p>
+    <p>16:39 至 16:57 UTC，团队通过切换受影响的数据库主机恢复服务。事后已经增加内存容量，大型查询的并发限制仍在计划中：前者增加能容纳的在途数据，后者约束同时占用内存的查询数量。</p>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
