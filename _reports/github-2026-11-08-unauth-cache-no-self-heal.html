@@ -34,6 +34,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队重启缓存软件和受影响的服务器，服务在 12:29 UTC 恢复。流量高峰的结束早于节点恢复。</p>
+    <section>
+      <h2>为何流量回落后仍需重启</h2>
+      <p>已认证请求大体正常，匿名访问却持续超时。这一区别把排查范围收窄到了匿名请求的后端和缓存路径。</p>
+      <p>重启缓存软件和相关服务器后，超时回落。GitHub 将“为何服务器未能自动恢复”列为后续调查事项，公开记录没有将这一残留状态归结为某种具体的缓存故障。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
