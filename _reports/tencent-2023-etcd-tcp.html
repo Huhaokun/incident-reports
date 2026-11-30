@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队从负载均衡摘除异常 API Server，并重置已有连接，恢复请求路径。后续修正了定制内核相关实现。</p>
+    <section>
+      <h2>从慢请求追到 TCP 握手</h2>
+      <p>团队从负载均衡摘掉异常 API Server，同时重置已有连接，既恢复了请求路径，也留下了便于定向抓包的实例。小请求尚可返回，大响应却超时，排查因此从 etcd 处理耗时转向响应数据如何分段传输。</p>
+      <p>抓包显示异常连接的 MSS 低至 48 或 58 字节。低峰复现后，团队将现象联系到集中重连与定制内核的时间戳行为：握手选项未能完整保留时，大量小包使大响应传输格外缓慢。后续修复针对内部定制实现。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
