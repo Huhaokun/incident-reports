@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>10:37 UTC，团队将 broker 移出服务，11:40 积压清空。GitHub 随后增加告警，要求这类异常在 30 分钟内通知值班人员。</p>
+    <section>
+      <h2>三个不同的延迟窗口</h2>
+      <p>少量投递从 01:00 UTC 左右就有延迟，最长达 3.5 小时。09:23 才是队列集群整体降级的起点。移除 broker 后仍要处理积压；超过 Actions 接受时限的事件即使随后出队，也不会再启动工作流。</p>
+      <p>这次告警遗漏的特殊之处在于，受影响的 broker 正是指标来源。GitHub 披露了移除节点及新增告警的时间目标，未进一步解释一台主机如何拖慢整个 Kafka 集群。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
