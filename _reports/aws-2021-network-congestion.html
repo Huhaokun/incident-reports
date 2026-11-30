@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>AWS 调整路由、隔离高流量来源并增加设备容量。网络设备恢复后，各产品仍需修复异常实例、处理积压请求。</p>
+    <section>
+      <h2>DNS 恢复后，为什么仍然不能启动实例</h2>
+      <p>拥塞也损害了实时监控。工程师从日志中发现内部 DNS 错误，调整其流量后，DNS 在北京时间次日 01:28 恢复，但大量重试仍在占用网络设备。仅看域名解析成功，会过早判定事故结束。</p>
+      <p>到 05:34 拥塞才明显缓解，06:22 网络设备恢复，06:40 新 EC2 实例启动恢复正常。API Gateway 等产品还要回收异常实例、消化积压。AWS 暂停了触发事故的扩容活动，直到修复客户端退避行为。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
