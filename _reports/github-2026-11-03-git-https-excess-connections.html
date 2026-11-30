@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队拦截特定客户端流量并重载负载均衡器，释放多余连接。规则也影响了一项第三方集成的部分用户，他们直到次日 13:26 UTC 才恢复访问。</p>
+    <section>
+      <h2>限流对已有连接何时生效</h2>
+      <p>Git HTTPS 的请求平均错误率为 0.65%，但约一半流量的中位响应时间曾升至五秒。仅观察失败比例会低估用户等待；同时 SSH 路径仍可用，将范围收窄到了 HTTPS 服务。</p>
+      <p>负载均衡规则需要配合重载才能释放已有连接。主体降级在 22:37 UTC 结束，但临时规则还影响特定第三方集成，次日 13:26 撤销后，这部分用户才恢复。GitHub 计划让类似缓解对已有连接更快生效。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
