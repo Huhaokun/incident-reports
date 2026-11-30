@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>OpenAI 暂时下线 ChatGPT，与维护者修复客户端，并加入独立校验，确认缓存数据属于当前请求用户。团队检查日志并通知受影响用户。</p>
+    <section>
+      <h2>按暴露窗口确认通知范围</h2>
+      <p>可能看到的聊天内容和可能暴露的账单信息是两组调查。账单数据涉及特定九小时内的活跃 Plus 订阅者，可能包含姓名、邮箱、账单地址、卡类型、末四位和有效期，不涉及完整卡号。</p>
+      <p>团队检查日志并直接通知可能受影响的用户。修复客户端之后，又在应用侧核对响应属于当前请求用户，让连接池内部发生错配时仍有一道独立检查。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
