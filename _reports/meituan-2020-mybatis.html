@@ -34,6 +34,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>修复点在 Mapper 的类型声明：让声明与实际参数匹配，或移除错误声明。回滚解释了版本相关性，比较两版选择处理器的时机才解释了错误为何出现。</p>
+    <section>
+      <h2>从依赖回滚定位到类型处理器</h2>
+      <p>回滚 BOM 让错误消失，只把范围缩小到了依赖版本。继续比较 MyBatis 3.2.3 和 3.2.4 的参数映射逻辑，才发现非动态 SQL 的类型处理从运行时选择变为可在初始化时确定。</p>
+      <p>异常来自 StringTypeHandler 对实际时间参数的类型转换。单独检查 Java 方法签名会看到正确的时间类型，却看不到 XML 中残留的字符串声明；这个声明正是升级前后行为不同的条件。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
