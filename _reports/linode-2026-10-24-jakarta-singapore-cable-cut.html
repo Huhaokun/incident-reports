@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队将受损链路移出生产并限制容量。海缆修复后撤销临时变更，11 月 13 日 17:50 UTC 将事件标为完全缓解。</p>
+    <section>
+      <h2>链路稳定与海缆修复是两个时间点</h2>
+      <p>10 月 24 日约 07:00 UTC，两地连接开始异常。团队先把受损链路从生产流量中摘除，并限制容量，网络便可在剩余链路上稳定运行。</p>
+      <p>11 月 13 日 17:50 UTC 的完全缓解记录对应海缆修复、临时网络变更撤销。两次操作相隔约二十天，这段跨度包含线路维修，不能据此推算客户连续二十天无法连接。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
