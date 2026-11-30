@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>AWS 暂停会触发问题的扩容路径。同步调用约在当地 13:45 恢复，异步任务积压到 15:37 左右才处理完。随后团队将修复部署到其他区域。</p>
+    <section>
+      <h2>隔离单元限制了哪一层影响</h2>
+      <p>故障前端属于一个 Lambda 隔离单元，其他单元可以继续工作。但 STS、EKS 等上层服务对该单元中函数的依赖，仍让部分非 Lambda 操作出现错误。</p>
+      <p>AWS 随后把单元的规模约束在经过测试的范围内。此次触发缺陷的是前端扩到特定规模，把执行环境总数作为剩余服务能力会漏掉“已分配却无法使用”的状态。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
