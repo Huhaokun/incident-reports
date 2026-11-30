@@ -22,7 +22,7 @@ facts:
   - 数据库/存储
   duration: 2026-10-30 14:20–14:29 UTC（22:20–22:29 Asia/Shanghai），约 9 分钟。峰值约 3.5% 的 API 请求失败。状态页标记为 critical。失败请求的绝对数量，以及 9 分钟内是否有人介入：报告未说明。
   scope: 九分钟内，部分 Git 操作、拉取请求、Issues 和 API 调用失败，API 请求失败率峰值约为 3.5%。
-  mitigation: 14:29 UTC 连接释放后，服务恢复。GitHub 修复了持有连接过久的代码路径，并提高了数据库连接层的处理能力。
+  mitigation: 14:20 至 14:29 UTC 是用户请求失败的窗口。连接释放后，多项 API 与 Git 操作一同恢复。GitHub 随后修复持有连接过久的代码路径、提高连接层处理能力，并计划改进此类过载的告警。
 ---
 <article class="post report">
   <header class="post-header">
@@ -33,7 +33,7 @@ facts:
   <div class="post-content">
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
-    <p>14:29 UTC 连接释放后，服务恢复。GitHub 修复了持有连接过久的代码路径，并提高了数据库连接层的处理能力。</p>
+    <p>14:20 至 14:29 UTC 是用户请求失败的窗口。连接释放后，多项 API 与 Git 操作一同恢复。GitHub 随后修复持有连接过久的代码路径、提高连接层处理能力，并计划改进此类过载的告警。</p>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
