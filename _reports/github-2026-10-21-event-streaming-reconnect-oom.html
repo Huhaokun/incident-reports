@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队把负载从最忙的服务器移出并补充容量。事后加入重连退避；连接自动均衡和拆分更小的隔离集群属于后续工作。</p>
+    <section>
+      <h2>各类队列如何分批追平</h2>
+      <p>同一事件流平台支撑多个下游。按 UTC 计，拉取请求更新、push webhook 和由 push 触发的 Actions 到 15:36 恢复，Actions 状态更新到 16:16，部分 webhook 和实时更新到 16:52。较早恢复的队列不能代表审计日志也已经追平。</p>
+      <p>重连退避降低了瞬时连接负担，人工迁移和增加容量处理当时的负载不均。自动再平衡与拆分隔离集群仍在建设中，分别针对长期不均和故障覆盖范围。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
