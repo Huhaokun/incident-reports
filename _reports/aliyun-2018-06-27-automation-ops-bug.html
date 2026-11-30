@@ -9,7 +9,7 @@ date_unknown: false
 source_url: https://developer.aliyun.com/article/603866
 layout: default
 editorial_title: 自动化运维变更误禁内部 IP
-impact: 阿里云官网控制台和消息队列、文件存储、对象存储的部分功能一度无法访问。
+impact: 北京时间 16:21 左右，阿里云官网控制台和消息队列、文件存储、对象存储的部分功能开始出现访问异常。
 root: 工程师在验证自动化运维系统的新功能时触发了代码缺陷。系统禁用了部分内部 IP，依赖这些地址的产品随之失去连接。
 facts:
   trigger_type: 代码发布/升级
@@ -19,7 +19,7 @@ facts:
   root_categories:
   - 软件缺陷
   duration: 约 16:21–16:50（约 29 分钟起陆续恢复）；控制台与部分产品功能
-  scope: 阿里云官网控制台和消息队列、文件存储、对象存储的部分功能一度无法访问。
+  scope: 北京时间 16:21 左右，阿里云官网控制台和消息队列、文件存储、对象存储的部分功能开始出现访问异常。
   mitigation: 工程师人工介入后，服务从 16:50 起陆续恢复。阿里云提出改进自动化运维功能的发布验证流程。
 ---
 <article class="post report">
