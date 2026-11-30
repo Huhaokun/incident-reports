@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队移除配置错误的服务器后恢复服务。后续修复针对替换逻辑，并计划阻止处于这种状态的节点对外服务。</p>
+    <section>
+      <h2>为何移除一台替换节点能恢复认证</h2>
+      <p>故障时，API 请求平均错误率为 0.46%，Copilot API 为 2.0%。认证服务并未全部停机，只是异常控制面把请求与原集群的大部分容量隔开，使留下的服务器承担了过多请求。</p>
+      <p>因此，团队移除了错误创建独立集群的节点。后续防护包含两个检查点：修复加入集群的逻辑，以及在节点尚未处于正确集群时阻止它对外承接流量。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
