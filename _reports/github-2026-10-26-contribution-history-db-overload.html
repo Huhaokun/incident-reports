@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队重启过载组件，约 57 分钟的故障结束。后续计划包括约束此类请求、提早识别过载，并增强向健康系统切换的能力。</p>
+    <section>
+      <h2>哪些请求能说明影响范围</h2>
+      <p>17:52 至 18:49 UTC 的异常集中在一个站点。同一时段，依赖过载组件的 GraphQL 调用报错，通知则表现为延迟。该站点五分钟窗口的错误峰值不能外推到整个 GitHub。</p>
+      <p>后续工作中，限制单次贡献历史查询处理单个请求的成本，增强流量切换则保护已经变慢的站点。两项措施针对的是不同阶段。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
