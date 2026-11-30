@@ -1,5 +1,4 @@
 ---
-layout: report
 report_id: tencent-cloud-2024-04-08-cloud-api-console
 title: 腾讯云4月8日故障复盘及情况说明
 company: 腾讯云
@@ -7,172 +6,38 @@ kind: 事故复盘
 incident_date: '2024-04-08'
 date_sort: '2024-04-08'
 date_unknown: false
-source_url: https://news.qq.com/rain/a/20240414A00YCI00
-completeness: 高
-impact: 云API异常 → 控制台无法登录；云函数、文字识别、微服务平台、音频内容安全、验证码等依赖 API 的服务不可用。 约 87 分钟；1957 客户报障。 已运行 IaaS 数据面基本不受影响；全产品进出流量无明显变化；API 类存储调用等有波动。
-root: 新版本向前兼容不足 → 错误配置数据；灰度机制不足 → 错误配置扩散全网地域 → API 整体异常。
+source_url: https://developer.cloud.tencent.com/article/2408984
+layout: default
+editorial_title: 错误配置扩散到多个地域，腾讯云 API 回滚后仍需修复数据
+impact: 腾讯云控制台无法登录，多项依赖云 API 的服务不可用。事件持续约 87 分钟，收到 1,957 名客户报障，已运行的基础设施流量整体没有明显变化。
+root: 新版本的兼容性问题产生错误配置，灰度流程又未能将这些数据限制在局部。多个地域读到错误配置后，回滚程序版本已不足以恢复服务。
 facts:
-  duration: 约 87 分钟；1957 客户报障；控制面/依赖云API的 PaaS 受影响
-  scope: '云API异常 → 控制台无法登录；云函数、文字识别、微服务平台、音频内容安全、验证码等依赖 API 的服务不可用。
-
-    约 87 分钟；1957 客户报障。
-
-    已运行 IaaS 数据面基本不受影响；全产品进出流量无明显变化；API 类存储调用等有波动。'
-  symptoms: 云API异常 → 控制台无法登录；云函数、文字识别、微服务平台、音频内容安全、验证码等依赖 API 的服务不可用。约 87 分钟；1957 客户报障
-  trigger: 云API服务版本升级（接口协议变更）发布后，旧前端数据处理异常生成错误配置数据。
   trigger_type: 代码发布/升级
+  trigger_types:
+  - 代码发布/升级
   root_category: 软件缺陷
-  detection: 15:23 监测告警发现云API异常；随即工单/售后群/微博客户反馈控制台不可用。
-  mitigation: '临时：尝试版本回滚（不完全）→ 配置数据修复全地域 → 上海因循环依赖改流量调度 → 手工启动 API → 控制台九倍扩容。
-
-    永久方向：见第 8 节（沙箱、灰度、熔断、拆循环依赖、逃生通道、StatusPage 解耦）。'
   root_categories:
   - 软件缺陷
   - 配置/变更错误
-  root_evidence: 向前兼容不足；错误配置数据
-  trigger_types:
-  - 代码发布/升级
-  trigger_evidence: 版本升级
-cause:
-  direct:
-  - 新版本向前兼容不足 → 错误配置数据；灰度机制不足 → 错误配置扩散全网地域 → API 整体异常。
-  mechanism: []
-  factors:
-  - 回滚需重启时，容器平台调度依赖云API → 循环依赖，自动拉起失败，只能手工启动，拉长 MTTR。
-  - 上海地域恢复额外受循环依赖拖累，需流量调度到其他地域。
-  - 恢复后控制台流量剧增（约九倍扩容），显示 thrashing/重试堆积。
-  chain: []
-  gaps:
-  - 变更缺少有效沙箱验证与预案演练；灰度不足以把错误配置限制在小爆炸半径；恢复路径未独立于故障服务。
-actions:
-- type: Prevent
-  items:
-  - 沙箱环境严格验证；自动化测试用例库。
-  - 灰度按集群/可用区/地域逐步生效。
-  - 异常自动熔断中断变更。
-  - 架构上去掉 API↔容器平台循环依赖。
-- type: Mitigate
-  items:
-  - API 逃生通道供调用方切换。
-  - 定期变更策略模拟演练。
-- type: Detect / Process
-  items:
-  - 升级故障进度与对外通知；根因与预计修复时长透明。
-  - StatusPage 解耦云API，加缓存与容灾。
-lessons:
-  well:
-  - 区分控制面/数据面沟通；给出分钟级时间线与客户报障数
-  poorly:
-  - 变更兼容与灰度；恢复路径自依赖
-  lucky:
-  - 数据面大体未伤：报告暗示架构隔离有效，可视为部分 well
-  other: []
-timeline:
-- 15:23 告警
-- 15:47 回滚不全
-- 15:57 定位配置错误
-- 16:02–16:45 修复/调度/扩容
-- 16:50 恢复
-- 17:45 观察结束。
-amplifiers:
-- 灰度不足致全网扩散；循环依赖阻断标准回滚自愈；控制台恢复后流量尖峰。
-controls:
-- 缺口：沙箱/演练未有效执行；灰度不足；循环依赖；StatusPage 依赖故障面。正式 SOP 文本：报告未附原文，但承认变更管理不足。
-controls_table:
-- name: 标准回滚方案（服务+配置）
-  exists: 有
-  behavior: 报告未说明
-  tone: neutral
-- name: 监测告警
-  exists: 有
-  behavior: 报告未说明
-  tone: neutral
-- name: StatusPage（但依赖云服务）
-  exists: 有
-  behavior: 报告未说明
-  tone: neutral
-background:
-- term: 云 API
-  explanation: 控制台和其他 PaaS 调用的接口层。版本升级后旧前端写出错误配置，API 在全网地域异常。
-- term: 灰度
-  explanation: 本来应把新版本限制在一小部分。分析写灰度不足，错误配置扩散到了全网。
-- term: 循环依赖
-  explanation: 回滚要重启时，容器平台的调度又依赖云 API，自动拉起失败，只能手工启动。
+  duration: 约 87 分钟；1957 客户报障；控制面/依赖云API的 PaaS 受影响
+  scope: 腾讯云控制台无法登录，多项依赖云 API 的服务不可用。事件持续约 87 分钟，收到 1,957 名客户报障，已运行的基础设施流量整体没有明显变化。
+  mitigation: 团队修复各地域的配置数据。上海地域还存在循环依赖，需要调整流量调度并手动启动 API；随后扩充控制台容量承接恢复流量。
 ---
-{% raw %}
-<h1>腾讯云4月8日故障复盘及情况说明</h1>
-<h2>元信息</h2>
-<ul>
-<li><strong>公司</strong>: 腾讯云</li>
-<li><strong>标题</strong>: 腾讯云4月8日故障复盘及情况说明</li>
-<li><strong>日期</strong>: 2024-04-08（复盘约 2024-04-14）</li>
-<li><strong>URL</strong>: https://news.qq.com/rain/a/20240414A00YCI00 （官方账号；微信同源 mp.weixin.qq.com/s/2e2ovuwDrmwlu-vW0cKqcA）</li>
-<li><strong>原文路径</strong>: <code>raw/tencent-cloud-2024-04-08-cloud-api-console.md</code></li>
-<li><strong>严重度 / 时长</strong>: 约 87 分钟；1957 客户报障；控制面/依赖云API的 PaaS 受影响</li>
-<li><strong>原文完整度</strong>: 高（时间线、根因、循环依赖、改进分项完整）</li>
-</ul>
-<h2>1. 影响（Impact）</h2>
-<ul>
-<li>云API异常 → 控制台无法登录；云函数、文字识别、微服务平台、音频内容安全、验证码等依赖 API 的服务不可用。</li>
-<li>约 87 分钟；1957 客户报障。</li>
-<li>已运行 IaaS 数据面基本不受影响；全产品进出流量无明显变化；API 类存储调用等有波动。</li>
-</ul>
-<h2>2. 导火索（Trigger）</h2>
-<p>云API服务版本升级（接口协议变更）发布后，旧前端数据处理异常生成错误配置数据。</p>
-<h2>3. 根因（详尽）</h2>
-<h3>3.1 直接原因</h3>
-<p>新版本向前兼容不足 → 错误配置数据；灰度机制不足 → 错误配置扩散全网地域 → API 整体异常。</p>
-<h3>3.2 促成因素</h3>
-<ul>
-<li>回滚需重启时，容器平台调度依赖云API → <strong>循环依赖</strong>，自动拉起失败，只能手工启动，拉长 MTTR。</li>
-<li>上海地域恢复额外受循环依赖拖累，需流量调度到其他地域。</li>
-<li>恢复后控制台流量剧增（约九倍扩容），显示 thrashing/重试堆积。</li>
-</ul>
-<h3>3.3 为何防护没挡住</h3>
-<p>变更缺少有效沙箱验证与预案演练；灰度不足以把错误配置限制在小爆炸半径；恢复路径未独立于故障服务。</p>
-<h3>3.4 证据与未知</h3>
-<ul>
-<li>证据：官方分钟级处理时间线与根因表述。</li>
-<li>未知：错误配置具体 schema、沙箱本应测到的用例列表：<strong>报告未说明</strong>。</li>
-</ul>
-<h2>4. 检测（Detection）</h2>
-<p>15:23 监测告警发现云API异常；随即工单/售后群/微博客户反馈控制台不可用。</p>
-<h2>5. 止血（Mitigation）与修复（Fix）</h2>
-<ul>
-<li>临时：尝试版本回滚（不完全）→ 配置数据修复全地域 → 上海因循环依赖改流量调度 → 手工启动 API → 控制台九倍扩容。</li>
-<li>永久方向：见第 8 节（沙箱、灰度、熔断、拆循环依赖、逃生通道、StatusPage 解耦）。</li>
-</ul>
-<h2>6. 影响为何被扩大（Amplifiers）</h2>
-<p>灰度不足致全网扩散；循环依赖阻断标准回滚自愈；控制台恢复后流量尖峰。</p>
-<h2>7. 既有防护与 SOP</h2>
-<ul>
-<li><strong>存在的控制</strong>: 标准回滚方案（服务+配置）；监测告警；StatusPage（但依赖云服务）。</li>
-<li><strong>缺口</strong>: 沙箱/演练未有效执行；灰度不足；循环依赖；StatusPage 依赖故障面。正式 SOP 文本：<strong>报告未附原文</strong>，但承认变更管理不足。</li>
-</ul>
-<h2>8. 后续改进措施（Action Items）</h2>
-<h3>Prevent</h3>
-<ul>
-<li>沙箱环境严格验证；自动化测试用例库。</li>
-<li>灰度按集群/可用区/地域逐步生效。</li>
-<li>异常自动熔断中断变更。</li>
-<li>架构上去掉 API↔容器平台循环依赖。</li>
-</ul>
-<h3>Mitigate</h3>
-<ul>
-<li>API 逃生通道供调用方切换。</li>
-<li>定期变更策略模拟演练。</li>
-</ul>
-<h3>Detect / Process</h3>
-<ul>
-<li>升级故障进度与对外通知；根因与预计修复时长透明。</li>
-<li>StatusPage 解耦云API，加缓存与容灾。</li>
-</ul>
-<h2>9. Lessons</h2>
-<ul>
-<li><strong>做得好</strong>: 区分控制面/数据面沟通；给出分钟级时间线与客户报障数。</li>
-<li><strong>做得差</strong>: 变更兼容与灰度；恢复路径自依赖。</li>
-<li><strong>运气</strong>: 数据面大体未伤：<strong>报告暗示架构隔离有效</strong>，可视为部分 well。</li>
-</ul>
-<h2>10. 时间线（摘要）</h2>
-<p>15:23 告警 → 15:47 回滚不全 → 15:57 定位配置错误 → 16:02–16:45 修复/调度/扩容 → 16:50 恢复 → 17:45 观察结束。</p>
-{% endraw %}
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.editorial_title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>{{ page.impact | escape }}</p>
+    <p id="analysis">{{ page.root | escape }}</p>
+    <p>团队修复各地域的配置数据。上海地域还存在循环依赖，需要调整流量调度并手动启动 API；随后扩充控制台容量承接恢复流量。</p>
+    <section>
+      <h2>为什么回滚程序没有恢复控制台</h2>
+      <p>15:23 团队收到云 API 告警，随后大量客户报告无法登录。15:47 回滚版本仍未完全恢复；15:57 确认需要修复已传播到各地域的错误配置。程序和持久配置有各自的恢复步骤。</p>
+      <p>上海地域还有循环依赖，团队调整流量调度并手动启动 API。控制台随后扩容至原来的九倍以承接集中返回的请求。16:50 业务恢复，17:45 结束观察。</p>
+    </section>
+    <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
+  </div>
+</article>
