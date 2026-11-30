@@ -34,6 +34,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>增加连接池分散负载后，现象有所改善。团队再针对当时的 JDK 与 Netty 版本调整模块访问，使无需 Cleaner 的分配路径可用。</p>
+    <section>
+      <h2>从堆增长追到直接内存分配</h2>
+      <p>增加连接池后压测表现改善，停止流量后堆回落缓慢、GC 持续的现象仍值得追查。团队检查 Netty 调试日志，发现期望使用的直接缓冲区构造器并未成功取得，于是沿实际启用的分配路径检查事件循环。</p>
+      <p>直接内存紧张时，分配线程会等待 Cleaner 回收。写任务消费速度一旦下降，队列仍然持有待发送对象的引用，堆内存就会增长。由此可以同时解释直接内存压力、堆增长和 GC 活动，无需假定发生了 ByteBuf 引用泄漏。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
