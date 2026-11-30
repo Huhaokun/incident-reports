@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队将受影响资源移出轮转，连接风暴停止。GitHub 随后减少连接重试次数，并继续改进退避、连接超时和重试预算。</p>
+    <section>
+      <h2>网关恢复与队列排空</h2>
+      <p>主要降级窗口是 17:50 至 18:32 UTC。团队将受影响资源移出轮转，打断重连风暴后，网关重新接受正常连接；部分队列还要继续消费，事件直到 19:23 才关闭。</p>
+      <p>GitHub 已减少 Redis 客户端的连接重试次数。带抖动的退避、较短连接超时和重试预算属于进一步改进，用来限制许多客户端同时恢复时的总连接压力。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
