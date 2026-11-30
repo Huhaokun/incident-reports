@@ -34,6 +34,14 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>索引恢复后，读取、列举和删除操作先恢复；放置子系统恢复后才能正常写入。AWS 随后放慢工具移除容量的速度，并加入最低剩余容量检查。</p>
+    <section>
+      <h2>哪些请求先恢复</h2>
+      <p>太平洋时间 12:26 左右，对象索引已经能支持 GET、LIST、DELETE。新建对象还需要放置子系统分配存储位置，直到 13:54 左右全部 S3 API 才恢复。依赖 S3 的服务随后还要清理各自的积压。</p>
+    </section>
+    <section>
+      <h2>运维工具改了哪两道限制</h2>
+      <p>移除容量的工具增加了最小容量检查，同时降低移除速度，让误操作发生后仍有反应时间。AWS 还决定把索引划分成更小的隔离单元，缩短单次重启的恢复路径，并解除状态面板管理端对单区域 S3 的依赖。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
