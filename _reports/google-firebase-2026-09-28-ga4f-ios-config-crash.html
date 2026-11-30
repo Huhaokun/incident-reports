@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队回滚服务端配置，19:52 太平洋夏令时在全球生效。崩溃日志要等应用下次成功启动才能上传，因此回滚后数小时仍有新增上报。</p>
+    <section>
+      <h2>为何回滚后仍看到崩溃上报</h2>
+      <p>SDK 在一次失败后回退到上一次缓存的配置，崩溃数据要到用户下一次成功打开应用才上传。于是服务端已经回滚，开发者侧仍会陆续收到此前的崩溃记录。</p>
+      <p>团队调查期间通过 GitHub Issue 同步进展，Firebase 与 Google Ads 状态页当时仍为绿色。后续计划包括校验服务端载荷中的每个开关，遇到无效字段时忽略该项并保留可用配置。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
