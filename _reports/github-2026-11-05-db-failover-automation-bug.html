@@ -32,6 +32,10 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>工程师让原主库重新接受写入，恢复了服务。这次恢复依靠原主库，替换主库的计划切换没有在故障中完成。</p>
+    <section>
+      <h2>维护自动化留下的中间状态</h2>
+      <p>23:21 至约 23:26 UTC 是用户请求出错的窗口。团队通过恢复原主库写入先恢复业务，随后完成维护并继续观察。GitHub 将维护前检查、切换自动化和失败后的恢复程序分别列为改进方向。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
