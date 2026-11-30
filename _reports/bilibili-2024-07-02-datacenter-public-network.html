@@ -32,6 +32,12 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队把多活业务流量切到机房 B；对仍依赖机房 A 的业务，使用专线 CDN 节点回源。后续措施包括扩充专线容量、扩大自动切换覆盖面。</p>
+    <section>
+      <h2>第一轮切流为何只恢复了部分用户</h2>
+      <p>10:04 机房 A 的公网光缆中断。初期观测集中在某运营商丢包，团队先把这部分用户导向可经专线回源的 CDN 节点。该运营商的用户恢复后，其他业务仍有异常，故障范围才进一步收敛到整个机房的公网出口。</p>
+      <p>同一机房内，核心播放业务可自动切换，其他多活业务需要人工切换，单机房业务则必须保留回源路径。后续安排包括专线节点扩容和将监控上报与业务网络解耦。</p>
+    </section>
+<p><a href="https://cn-sec.com/archives/3039213.html">同文转载</a></p>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
