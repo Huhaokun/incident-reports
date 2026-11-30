@@ -32,6 +32,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>供应商回滚变更后，GitHub 服务约在 21:02 恢复，21:21 处理完队列积压。清空队列与处理未完整创建的工作流是两项不同的恢复工作。</p>
+    <section>
+      <h2>队列清空之后，还有什么没有恢复</h2>
+      <p>事故期间没有 Pages 部署完成。20:18 至 20:55 UTC，创建 Actions 运行的多步操作大量中断，留下的记录中，有些既不能正常取消，也可能让检查一直阻挡拉取请求合并。</p>
+      <p>21:21 是积压事件处理完毕的时间。GitHub 发布复盘时仍在取消部分创建的运行，并计划验证服务的区域数据库切换程序、改进批量清理工具。数据库恢复、队列排空和修复客户已有状态分别需要不同操作。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
