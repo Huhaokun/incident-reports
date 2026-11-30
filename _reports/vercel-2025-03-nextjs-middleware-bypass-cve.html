@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>维护者为多个受影响版本发布补丁，并提供防护建议。自托管团队可按原公告确认部署模式和适用版本，升级后验证受保护路由的鉴权行为。</p>
+    <section>
+      <h2>部署方式决定排查范围</h2>
+      <p>确认影响时，需要同时核对 Next.js 版本、应用部署方式以及鉴权实际发生的位置。静态导出没有同样的服务端中间件路径；仅由中间件保护的自托管操作，则需要检查升级后的实际授权行为。</p>
+      <p>除版本修复外，项目将私密漏洞报告入口整合到 GitHub，并发布长期支持政策，便于维护者和使用方确定受支持的修复分支。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
