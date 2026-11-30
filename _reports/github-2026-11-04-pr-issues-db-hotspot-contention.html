@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队切换主库，多数服务在 11:31 UTC 恢复，Actions 在 11:43 恢复。随后关闭触发争用的代码路径，并将连接层处理能力提高 50%。</p>
+    <section>
+      <h2>为什么数据库记录解锁后仍要切换主库</h2>
+      <p>记录争用把请求留在等待队列中，并占用数据库连接。竞争解除后，已经堆积的请求仍压满连接层，原主库无法恢复正常吞吐。换到新的主库主机后，多数产品于 11:31 UTC 恢复；Actions 的恢复晚了 12 分钟。</p>
+      <p>GitHub 关闭了触发热点写入的代码路径，将连接层容量提高 50%，并增加过载告警。团队还在改进更早启动故障转移的程序。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
