@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>团队扩充代理容量，17:28 UTC 恢复搜索。依赖搜索的产品还需消化积压，Projects 的恢复晚于搜索本身。</p>
+    <section>
+      <h2>搜索恢复后，Projects 为何还在延迟</h2>
+      <p>17:16 UTC，增加代理容量后错误开始下降；17:28 搜索恢复。搜索后端一直健康，客户端经过的代理却在建立加密连接时耗尽 CPU，因此扩大代理容量直接作用于故障位置。</p>
+      <p>Actions 中已经运行的工作流、包的上传下载和 Git 操作仍正常。Projects 更新积压则延续到次日 00:55 才转入观察。团队后续着手降低加密连接的 CPU 成本，并提早发出搜索失败告警。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
