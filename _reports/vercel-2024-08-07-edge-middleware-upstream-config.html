@@ -33,6 +33,11 @@ facts:
     <p>{{ page.impact | escape }}</p>
     <p id="analysis">{{ page.root | escape }}</p>
     <p>Vercel 排查自身近期变更后联系供应商，19:41 UTC 应用配置覆盖，次分钟恢复。供应商此后调整了故障保护行为。</p>
+    <section>
+      <h2>两段影响与配置覆盖的时序</h2>
+      <p>边缘调用在 19:13–19:23 和 19:26–19:42 UTC 两段时间出现中断。团队依据运行手册核对自身变更后联系上游。19:41 的配置覆盖是解除拦截的恢复动作；公开说明只确认上游已处于错误配置状态，未披露是什么操作触发了该状态。</p>
+      <p>Vercel 调整了供应商故障保护的流量限制，并加快已在进行的备用计算方案，减少对这一条边缘路径的依赖。</p>
+    </section>
     <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
   </div>
 </article>
