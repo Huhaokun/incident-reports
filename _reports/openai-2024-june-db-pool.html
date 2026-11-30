@@ -1,5 +1,4 @@
 ---
-layout: report
 report_id: openai-2024-june-db-pool
 title: ChatGPT is unavailable for some users — June 3–4 2024 write-up
 company: OpenAI
@@ -8,95 +7,37 @@ incident_date: 2024-06-03/04
 date_sort: '2024-06-03'
 date_unknown: false
 source_url: https://status.openai.com/incidents/01JMYB4Z45RK47BTT43E2KR1SR/write-up
-completeness: 高（原文全文+HTML）
-impact: ChatGPT所有用户层级受影响，两阶段中断；不据此扩成API/Sora故障。上海时区2024-06-04 14:49–19:10、22:14至06-05 01:07。具体用户百分比未说明。
-root: 依赖数据库因连接池洪峰不可达；恢复尝试期间主库持续不可访问。连接数量、超时与失败重试设计使资源不能及时释放/减压，官方措施包括调连接数、加超时避免deadlock和指数退避；报告未公开SQL/锁栈，不能编造具体锁死算法。
+layout: default
+editorial_title: 数据库连接激增后，ChatGPT 必须限制流量才能恢复
+impact: 各订阅层级的 ChatGPT 用户经历两段中断。恢复数据库连接与重新开放用户流量之间需要留出时间。
+root: 大量连接涌入后，依赖数据库不可达。连接池、等待超时和重试行为使负载难以自行回落，常规恢复操作期间主库仍持续不可访问。
 facts:
-  duration: 报告未说明
-  scope: ChatGPT所有用户层级受影响，两阶段中断；不据此扩成API/Sora故障。上海时区2024-06-04 14:49–19:10、22:14至06-05 01:07。具体用户百分比未说明。
-  symptoms: ChatGPT所有用户层级受影响，两阶段中断；不据此扩成API/Sora故障。具体用户百分比未说明
-  trigger: 连接池服务及其配置引发数据库访问流量骤增；具体是哪项部署/流量事件先触发，报告未说明。
   trigger_type: 无法判断
+  trigger_types:
+  - 无法判断
   root_category: 容量/资源耗尽
-  detection: 首次发现渠道/告警、MTTD：报告未说明。
-  mitigation: 临时：重启主库/评估failover→挡全部ChatGPT流量→提升次库→渐进恢复。已调连接数/超时、指数退避、改load shedding工具。
   root_categories:
   - 容量/资源耗尽
   - 软件缺陷
-  root_evidence: 连接池洪峰不可达；资源不能及时释放
-  trigger_types:
-  - 无法判断
-  trigger_evidence: 具体是哪项部署/流量事件先触发，报告未说明
-cause:
-  direct:
-  - 依赖数据库因连接池洪峰不可达；恢复尝试期间主库持续不可访问。连接数量、超时与失败重试设计使资源不能及时释放/减压，官方措施包括调连接数、加超时避免deadlock和指数退避；报告未公开SQL/锁栈，不能编造具体锁死算法。
-  mechanism: []
-  factors:
-  - 常规重启/评估副本切换未立刻解除持续负载；需先把所有ChatGPT流量挡住才能成功提升次库，显示无减压故障转移不足。为何第一阶段恢复后复发未解释。
-  chain:
-  - 连接池/配置洪峰→DB不可用→常规恢复不奏效→全量挡流减压→提升次库→渐进回流。正式Five Whys未提供。
-  gaps: []
-actions:
-- type: Prevent
-  items:
-  - 原文已实施：调连接数/超时、指数退避、优雅load shedding工具。计划Prevent冗余重构
-- type: Mitigate
-  items:
-  - Mitigate DB层load shedding
-- type: Detect
-  items:
-  - Detect扩大后端压测/基准覆盖。Owner/期限未说明；“加超时”按原文，不能擅改为缩超时
-lessons:
-  well:
-  - 全量减压后再切主并渐进回流
-  poorly:
-  - 连接池本身成DB压力放大器
-  lucky:
-  - 未说明。自提建议：验证数据库不可用时连接与重试上限（非官方承诺）
-  other: []
-timeline:
-- 上海时区：06-04 14:49开始→19:10首次恢复→22:14复发→06-05 01:07第二次恢复；各排查操作时刻未说明。
-- 学习价值：连接池也会压垮数据库；故障转移前先减压，区分已实施和计划措施。
-amplifiers:
-- 连接洪峰和缺少有效减压使DB持续不可达；两阶段复发，机制细节未说明。
-controls:
-- 存在副本与故障转移尝试、客户端load shedding；DB层减压和冗余需改。正式SOP及是否违反未说明。
-background:
-- term: 连接池
-  explanation: 替 ChatGPT 持有数据库连接的服务。本次它和配置一起把数据库访问量打高，数据库因此不可达。
-- term: load shedding
-  explanation: 客户端侧丢掉一部分负载的工具。分析写后来改成更温和的做法；故障转移前仍要先把流量挡住。
-- term: 次库
-  explanation: 用来接替主库的副本。常规切换解不了持续负载，先挡住全部 ChatGPT 流量后才提升成功。
+  duration: 报告未说明
+  scope: 各订阅层级的 ChatGPT 用户经历两段中断。恢复数据库连接与重新开放用户流量之间需要留出时间。
+  mitigation: 团队尝试重启主库，随后阻挡进入 ChatGPT 的流量，提升副本并逐步放量。后续调整包括连接数、等待超时、指数退避和流量削减工具。
 ---
-{% raw %}
-<h1>ChatGPT is unavailable for some users — June 3–4 2024 write-up</h1>
-<p>公司：OpenAI 类别：事故复盘 日期：2024-06-03/04（技术文若无事故日期则为发布日/未知） 原文：https://status.openai.com/incidents/01JMYB4Z45RK47BTT43E2KR1SR/write-up 原文路径：raw/openai-2024-june-db-pool.md（同名HTML保留完整源页面） 分析标准：v2；正文标事实/未知/归档推断；时间均转Asia/Shanghai。</p>
-<h2>1. 影响（Impact）</h2>
-<p>ChatGPT所有用户层级受影响，两阶段中断；不据此扩成API/Sora故障。上海时区2024-06-04 14:49–19:10、22:14至06-05 01:07。具体用户百分比未说明。</p>
-<h2>2. 导火索（Trigger）</h2>
-<p>连接池服务及其配置引发数据库访问流量骤增；具体是哪项部署/流量事件先触发，报告未说明。</p>
-<h2>3.1 直接原因（Proximate）</h2>
-<p>依赖数据库因连接池洪峰不可达；恢复尝试期间主库持续不可访问。连接数量、超时与失败重试设计使资源不能及时释放/减压，官方措施包括调连接数、加超时避免deadlock和指数退避；报告未公开SQL/锁栈，不能编造具体锁死算法。</p>
-<h2>3.2 促成因素（Contributing）</h2>
-<p>常规重启/评估副本切换未立刻解除持续负载；需先把所有ChatGPT流量挡住才能成功提升次库，显示无减压故障转移不足。为何第一阶段恢复后复发未解释。</p>
-<h2>3.3 因果链</h2>
-<p>连接池/配置洪峰→DB不可用→常规恢复不奏效→全量挡流减压→提升次库→渐进回流。正式Five Whys未提供。</p>
-<h2>3.4 证据与未知</h2>
-<p>官方write-up提供两段恢复时刻、尝试路径与已落地/计划措施；缺数据库引擎、配置数值和首告警。不要以当前标题“some users”覆盖正文“all user tiers”的影响描述。</p>
-<h2>4. 检测（Detection）</h2>
-<p>首次发现渠道/告警、MTTD：报告未说明。</p>
-<h2>5. 止血与修复</h2>
-<p>临时：重启主库/评估failover→挡全部ChatGPT流量→提升次库→渐进恢复。已调连接数/超时、指数退避、改load shedding工具。</p>
-<h2>6. 影响扩大（Amplifiers）</h2>
-<p>连接洪峰和缺少有效减压使DB持续不可达；两阶段复发，机制细节未说明。</p>
-<h2>7. 既有防护与SOP</h2>
-<p>存在副本与故障转移尝试、客户端load shedding；DB层减压和冗余需改。正式SOP及是否违反未说明。</p>
-<h2>8. 后续改进措施（按Prevent/Detect/Mitigate/Process归类）</h2>
-<p>原文已实施：调连接数/超时、指数退避、优雅load shedding工具。计划Prevent冗余重构；Mitigate DB层load shedding；Detect扩大后端压测/基准覆盖。Owner/期限未说明；“加超时”按原文，不能擅改为缩超时。</p>
-<h2>9. Lessons（归档侧解读，非官方三分栏）</h2>
-<p>归档侧Well全量减压后再切主并渐进回流；Poorly连接池本身成DB压力放大器；Lucky未说明。自提建议：验证数据库不可用时连接与重试上限（非官方承诺）。</p>
-<h2>10. 关键时间线</h2>
-<p>上海时区：06-04 14:49开始→19:10首次恢复→22:14复发→06-05 01:07第二次恢复；各排查操作时刻未说明。</p>
-<p>学习价值：连接池也会压垮数据库；故障转移前先减压，区分已实施和计划措施。</p>
-{% endraw %}
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.editorial_title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>{{ page.impact | escape }}</p>
+    <p id="analysis">{{ page.root | escape }}</p>
+    <p>团队尝试重启主库，随后阻挡进入 ChatGPT 的流量，提升副本并逐步放量。后续调整包括连接数、等待超时、指数退避和流量削减工具。</p>
+    <section>
+      <h2>两段中断与恢复时的流量控制</h2>
+      <p>北京时间 6 月 4 日 14:49 至 19:10 是第一段中断。服务恢复一段时间后，22:14 再次中断，次日 01:07 结束。按整段自然时间描述会把中间的可用窗口也算进去。</p>
+      <p>在主库不可达时，单纯重启数据库仍要面对现存连接压力。团队先阻挡进入 ChatGPT 的流量，再提升副本并逐步恢复流量。随后同时调整连接数量、等待超时和重试退避，减少故障期间新请求对恢复路径的竞争。</p>
+    </section>
+    <p><a href="{{ page.source_url | escape }}">{{ page.title | escape }}</a></p>
+  </div>
+</article>
