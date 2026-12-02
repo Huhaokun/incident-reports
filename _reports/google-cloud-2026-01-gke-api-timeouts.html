@@ -1,0 +1,29 @@
+---
+layout: "default"
+report_id: "google-cloud-2026-01-gke-api-timeouts"
+title: "GKE 控制面为何把新连接认成旧连接"
+company: "Google Cloud"
+kind: "技术个案"
+incident_date: "2026-01"
+date_sort: "2026-01"
+date_unknown: false
+source_url: "https://cloud.google.com/blog/products/networking/the-three-layer-gke-network-mystery"
+facts:
+  root_category: 软件缺陷
+  root_categories: [软件缺陷]
+  trigger_type: 潜伏缺陷被条件触发
+  trigger_types: [潜伏缺陷被条件触发]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>一位客户从 1 月起发现，欧洲多个 GKE 集群中的 Pod 间歇性连不上 Kubernetes API，约 800 名开发者连续数周无法向生产环境发布。停掉一度被怀疑的自定义 Operator 后，超时仍在出现，日志里最早的错误甚至比它上线早八天。</p>
+    <p>工程师在宿主机网卡、虚拟网络接口和容器内同时抓包，发现关闭连接时，原本有序的报文经过不同转发路径后发生乱序。Linux 内核忽略了一个携带较旧但仍有效的 ACK 的 FIN。Envoy 此时只关闭了写端，仍持有套接字，本应清理孤立连接的超时机制没有启动。旧连接便一直留在 FIN_WAIT_2。</p>
+    <p>等到 Private Service Connect 的 NAT 复用端口，新连接撞上旧状态。服务端发出的确认报文（challenge ACK）又被交换层误丢，客户端只能等到握手超时。2 月回滚交换层变更后，丢包计数迅速回落，客户集群到 3 月初恢复。Google 随后修正转发逻辑并加入回归测试，修复关闭连接逻辑的内核补丁也随新版 GKE 系统镜像交付。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
