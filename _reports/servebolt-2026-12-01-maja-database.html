@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "servebolt-2026-12-01-maja-database"
+title: "文件系统停滞后，阿姆斯特丹 Maja 主机上的数据库停止响应"
+company: "Servebolt"
+kind: "事故复盘"
+incident_date: "2026-12-01"
+date_sort: "2026-12-01"
+date_unknown: false
+source_url: "https://serveboltstatus.com/incidents/40st9w9ygq66"
+incident_id: "40st9w9ygq66"
+facts:
+  root_category: 数据库/存储
+  root_categories: [数据库/存储]
+  trigger_type: 无法判断
+  trigger_types: [无法判断]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>12 月 1 日 10:12 UTC，阿姆斯特丹 Maja 主机上的数据库写入开始变慢。监控在三分钟后告警。10:22，一次关键存储操作超时，数据库停止响应。这台主机上的网站可能出现连接错误、响应变慢或无法访问。</p>
+    <p>底层文件系统陷入停滞，写操作迟迟不能完成。运维团队重启主机，文件系统和数据库在 10:59 完成启动恢复。随后，受影响表的完整性检查和全机数据库筛查先后通过。网站仍有零星连接问题，直到 11:17 才消失，11:24 完成最后的可用性验证。</p>
+    <p>团队已停用近期上线的备份功能，并准备回滚该实现。备份功能与文件系统停滞之间的关系仍在调查。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
