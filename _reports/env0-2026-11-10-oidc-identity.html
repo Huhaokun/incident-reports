@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "env0-2026-11-10-oidc-identity"
+title: "回滚发布后，env0 仍在用错误的身份签发令牌"
+company: "env0"
+kind: "事故复盘"
+incident_date: "2026-11-10"
+date_sort: "2026-11-10"
+date_unknown: false
+source_url: "https://status.env0.com/cmwapnm750ej913piob81swpw"
+incident_id: "cmwapnm750ej913piob81swpw"
+facts:
+  root_category: 软件缺陷
+  root_categories: [软件缺陷]
+  trigger_type: 代码发布/升级
+  trigger_types: [代码发布/升级]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 10 日 08:58 UTC，少数组织通过 OIDC 部署到 AWS 时，承担部署角色的请求遭到 AWS 拒绝。托管和自托管部署节点都可能遇到同一错误。</p>
+    <p>env0 用组织的内部身份签发令牌。受影响的组织还留有一个闲置的重复身份，当天的新版本选中了它。令牌里的 subject 随之改变，无法匹配 AWS 角色信任的值。回滚代码也没能恢复部署：旧版本会选最近用过的身份，而重复身份已经连续使用了两小时。</p>
+    <p>团队将重复身份标记为不可选，再清除仍指向它的缓存。11:36 部署恢复；客户无需修改配置，但要重跑失败的部署。env0 已将组织使用的身份固定下来，仍在清理重复记录，并补充跨组织失败监控和发布后身份检查。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
