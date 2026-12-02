@@ -1,0 +1,29 @@
+---
+layout: "default"
+report_id: "cloudflare-2026-01-22-miami-ipv6-route-leak"
+title: "撤销波哥大前缀时，迈阿密路由器向邻居通告了骨干网的 IPv6 路由"
+company: "Cloudflare"
+kind: "事故复盘"
+incident_date: "2026-01-22"
+date_sort: "2026-01-22"
+date_unknown: false
+source_url: "https://blog.cloudflare.com/route-leak-incident-january-22-2026/"
+facts:
+  root_category: 网络/BGP/DNS
+  root_categories: [网络/BGP/DNS]
+  trigger_type: 配置推送
+  trigger_types: [配置推送]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>1 月 22 日 20:25 UTC，Cloudflare 在迈阿密的一台边缘路由器上撤销了原本通往波哥大机房的 IPv6 通告。配置自动化删掉了前缀列表，却留下了接受内部路由的规则。匹配范围因此扩大，骨干网内部重新分发的 IPv6 前缀都被通告给迈阿密的 BGP 邻居。</p>
+    <p>部分外部网络据此把流量送往迈阿密。额外流量造成骨干链路拥塞，部分客户连接出现丢包和延迟，还有流量被只放行 Cloudflare 及其客户流量的防火墙过滤。此次泄漏只影响 IPv6。</p>
+    <p>20:40 网络团队开始调查异常通告。20:50，值班人员手动撤销路由器配置，并暂停这台设备的自动化，结束了持续 25 分钟的泄漏。随后团队在代码仓库回退变更，重新验证，直到 22:40 才恢复自动化。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
