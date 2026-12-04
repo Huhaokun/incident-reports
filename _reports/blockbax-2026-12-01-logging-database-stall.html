@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "blockbax-2026-12-01-logging-database-stall"
+title: "日志配置导致数据库失去响应，Blockbax 部分读取失败"
+company: "Blockbax"
+kind: "事故复盘"
+incident_date: "2026-12-01"
+date_sort: "2026-12-01"
+date_unknown: false
+source_url: "https://status.blockbax.com/cmx4lygx708lb1fn3y5if9rs5"
+incident_id: "cmx4lygx708lb1fn3y5if9rs5"
+facts:
+  root_category: 配置/变更错误
+  root_categories: [配置/变更错误]
+  trigger_type: 无法判断
+  trigger_types: [无法判断]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>12 月 1 日 10:52 UTC，Blockbax 开始调查错误率升高和用户看到错误页面的反馈。一项日志配置在特定条件下会让数据库失去响应，造成部分读取请求间歇失败。团队调查时没有发现写入请求失败的证据。</p>
+    <p>11:11，错误率恢复正常。作为预防措施，团队暂时停止更新连接器和动作的日志及最近活动记录，连接器和动作本身继续运行。</p>
+    <p>14:13，Blockbax 确认已调整日志配置，恢复记录更新，并补录了暂停期间的条目。应用和 API 的部分中断约持续 19 分钟，其余时间用于观察和处理日志。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
