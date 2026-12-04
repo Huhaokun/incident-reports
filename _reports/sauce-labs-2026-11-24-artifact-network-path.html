@@ -1,0 +1,29 @@
+---
+layout: "default"
+report_id: "sauce-labs-2026-11-24-artifact-network-path"
+title: "网络供应商故障拖慢美国西部测试结果的获取"
+company: "Sauce Labs"
+kind: "事故复盘"
+incident_date: "2026-11-24"
+date_sort: "2026-11-24"
+date_unknown: false
+source_url: "https://status.saucelabs.com/incidents/4s4q5j09cxn0"
+incident_id: "4s4q5j09cxn0"
+facts:
+  root_category: 网络/BGP/DNS
+  root_categories: [网络/BGP/DNS]
+  trigger_type: 硬件或外部依赖故障
+  trigger_types: [硬件或外部依赖故障]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 24 日 09:10 至 10:17 UTC，Sauce Labs 美国西部区域约一半的真机云客户和 10% 的虚拟设备云客户获取测试产物变慢。09:31 的调查通报记录了用户可见的现象：测试结果里看不到视频或日志。</p>
+    <p>故障出在一家网络供应商的基础设施上。网络团队将流量切换到另一条路径，10:33 对外确认服务正常。复盘发布时，团队仍在将测试产物的上传流量迁往另一家供应商。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
