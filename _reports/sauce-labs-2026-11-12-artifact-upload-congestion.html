@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "sauce-labs-2026-11-12-artifact-upload-congestion"
+title: "运营商链路拥塞，部分测试完成后没有留下录像和日志"
+company: "Sauce Labs"
+kind: "事故复盘"
+incident_date: "2026-11-12"
+date_sort: "2026-11-12"
+date_unknown: false
+source_url: "https://status.saucelabs.com/incidents/3gt65d1dtgsq"
+incident_id: "3gt65d1dtgsq"
+facts:
+  root_category: 网络/BGP/DNS
+  root_categories: [网络/BGP/DNS]
+  trigger_type: 硬件或外部依赖故障
+  trigger_types: [硬件或外部依赖故障]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 12 日 10:00 至 13:20 UTC，Sauce Labs 美国西部区域的测试仍能正常运行，但部分视频和日志上传缓慢或失败。真机测试的视频上传原本约需一秒，故障期间超过一分钟。部分结果缺少附件，已经丢失的文件无法找回。欧洲区域未受影响。</p>
+    <p>一家网络运营商的设备故障引发紧急维护，多条线路下线，剩余线路拥塞。美国西部部分测试设施向存储服务上传文件时恰好要经过这些线路。12:42，Sauce Labs 公开通报应用上传失败、测试结果缺少视频和日志。</p>
+    <p>团队把流量切到其他运营商，新上传在几分钟内恢复正常。事后，团队开始为运营商路径增加主动连通性监测，并重新审视上传路由，减少对单一运营商的依赖。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
