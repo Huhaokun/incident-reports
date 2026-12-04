@@ -1,0 +1,29 @@
+---
+layout: "default"
+report_id: "sauce-labs-2026-10-30-auth-failover"
+title: "认证服务过载后，Sauce Labs 手动切换恢复登录"
+company: "Sauce Labs"
+kind: "事故复盘"
+incident_date: "2026-10-30"
+date_sort: "2026-10-30"
+date_unknown: false
+source_url: "https://status.saucelabs.com/incidents/750lg1g033w8"
+incident_id: "750lg1g033w8"
+facts:
+  root_category: 容量/资源耗尽
+  root_categories: [容量/资源耗尽]
+  trigger_type: 代码发布/升级
+  trigger_types: [代码发布/升级]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>10 月 30 日 14:37 至 14:53 UTC，Sauce Labs 美国西部区域的用户登录控制台时，部分请求变慢或失败。一次发布使认证服务过载，但过载时的服务状态没有触发自动故障切换。</p>
+    <p>团队手动切换了认证服务，登录在 16 分钟后恢复。15:07 的首次公开通报发出时，团队已经完成处置、进入观察。事后，Sauce Labs 调整了认证服务的发布方式。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
