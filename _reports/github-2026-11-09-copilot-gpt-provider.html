@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "github-2026-11-09-copilot-gpt-provider"
+title: "上游模型服务中断，Copilot 的部分 GPT 请求失败"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-09"
+date_sort: "2026-11-09"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/6jm5k16vyhfg"
+incident_id: "6jm5k16vyhfg"
+facts:
+  root_category: 依赖故障
+  root_categories: [依赖故障]
+  trigger_type: 硬件或外部依赖故障
+  trigger_types: [硬件或外部依赖故障]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 9 日 22:47 至 23:46 UTC，Copilot 调用 GPT-5.3 Codex、GPT-5.6 Luna 和 GPT-5.6 Sol 的请求平均有 12.89% 出错，峰值为 55.24%。其他部分 GPT 模型的错误率也有上升，其他供应商的模型仍可用。</p>
+    <p>故障发生在上游模型供应商。23:16，GitHub 通报正在调查可用性下降的反馈，建议用户改选其他模型或启用自动选择。上游服务恢复后，Copilot 的错误得到缓解，GitHub 随后继续观察服务稳定性。</p>
+    <p>GitHub 正在改进局部故障时的重试和路由，让长会话也能更快转移到健康端点，让 Fusion 避开异常模型，并为只依赖单一端点的模型增加备用服务路径。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
