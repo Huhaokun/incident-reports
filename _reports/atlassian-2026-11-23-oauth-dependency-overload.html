@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "atlassian-2026-11-23-oauth-dependency-overload"
+title: "身份服务的依赖过载，多个 Atlassian 产品的 OAuth 请求超时"
+company: "Atlassian"
+kind: "事故复盘"
+incident_date: "2026-11-23"
+date_sort: "2026-11-23"
+date_unknown: false
+source_url: "https://bitbucket.status.atlassian.com/incidents/s1l5qlhvlplh"
+incident_id: "s1l5qlhvlplh"
+facts:
+  root_category: 容量/资源耗尽
+  root_categories: [容量/资源耗尽]
+  trigger_type: 流量突增/攻击
+  trigger_types: [流量突增/攻击]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 23 日 14:23 UTC 起，Bitbucket Pipelines、Jira、Trello 和 Dia 等产品的部分 OAuth 令牌请求失败或超时。故障发生在美国东部，但其他区域也会调用这套身份服务，部分用户可能需要重新授权。</p>
+    <p>自动监控发现了异常。一次身份服务变更增加了对下游依赖的调用负载，恰逢入口请求量上涨。两者叠加超过了该依赖的可用容量，核心身份服务随之间歇性失去响应。</p>
+    <p>团队扩容并回滚变更，多数产品到 16:30 左右恢复，Dia 到 18:20 才恢复。Atlassian 计划在高负载时优先处理关键请求、丢弃部分低优先级请求，并加强对可能推高依赖负载的变更的分批发布检查。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
