@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "github-2026-11-25-copilot-mai-code-2-overload"
+title: "提示词无法复用缓存，Copilot 的 MAI Code 2 处理容量被耗尽"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-25"
+date_sort: "2026-11-25"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/189rrqcfhc75"
+incident_id: "189rrqcfhc75"
+facts:
+  root_category: 容量/资源耗尽
+  root_categories: [容量/资源耗尽]
+  trigger_type: 流量突增/攻击
+  trigger_types: [流量突增/攻击]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 25 日 11:34 至 11:54 UTC，Copilot 用户向 MAI Code 2 发出的请求平均有 15.6% 失败，峰值为 33.3%。异常流量成批到达，其中的提示词无法利用缓存数据，所需处理量超过可用容量，其他模型未受影响。</p>
+    <p>到 11:55，错误率已回到正常水平。11:58 的公开通报记录了性能下降的反馈，并建议受影响用户切换模型。当天另有三段错误率升高的时段，分别为 08:41–09:05、12:29–12:39 和 15:49–16:09 UTC，均未计入上述失败率。</p>
+    <p>事后，GitHub 已对异常用量增加限制、扩充处理容量，并在容量规划中留出更多余量。用于更早发现此类过载的告警仍在建设中。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
