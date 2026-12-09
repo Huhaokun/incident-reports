@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "linode-2026-12-02-chicago-block-storage-ssd"
+title: "单块 SSD 饱和导致芝加哥部分块存储卷读写变慢"
+company: "Linode"
+kind: "事故复盘"
+incident_date: "2026-12-02"
+date_sort: "2026-12-02"
+date_unknown: false
+source_url: "https://status.linode.com/incidents/fd9t7l1vkp2z"
+incident_id: "fd9t7l1vkp2z"
+facts:
+  root_category: 数据库/存储
+  root_categories: [数据库/存储]
+  trigger_type: 硬件或外部依赖故障
+  trigger_types: [硬件或外部依赖故障]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>12 月 2 日 18:14 至 19:50 UTC，Linode 芝加哥数据中心（US-ORD）的部分块存储用户可能遇到读写延迟、连接超时或请求错误。内部告警触发后，团队将问题定位到一个存储集群中的单块 SSD：设备饱和，托管在其上的卷读写变慢。</p>
+    <p>19:26，团队重启了受影响节点上的存储服务。延迟短暂下降，但设备仍然饱和，读写很快又慢了下来。19:50，团队隔离受影响的卷并将其下线，让流量改走健康硬件，延迟恢复正常。</p>
+    <p>团队随后将异常硬件退出服务，集群恢复完整冗余。12 月 8 日发布复盘时，Akamai 对这次硬件异常的调查仍在继续。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
