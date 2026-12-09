@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "github-2026-11-25-db-proxy-backlog"
+title: "数据库恢复写入后，连接代理的积压仍让 GitHub 请求超时"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-25"
+date_sort: "2026-11-25"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/qn8mfv6q5hlx"
+incident_id: "qn8mfv6q5hlx"
+facts:
+  root_category: 数据库/存储
+  root_categories: [数据库/存储]
+  trigger_type: 无法判断
+  trigger_types: [无法判断]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 25 日 15:43 UTC 起，经 SSH 执行 Git 操作、访问议题和拉取请求，以及使用 Actions、Webhooks 和 API 都可能报错或延迟。15:55，GitHub 通报正在调查 Actions 和 Webhooks 的性能问题。15:43 至 16:21，Web 应用请求的服务端错误率平均为 3.92%，同期 API 请求错误率平均为 2.09%。</p>
+    <p>数据库写入曾短暂停顿，请求在连接代理处堆积。数据库恢复处理后，代理仍处于饱和状态，新请求继续失败或超时。团队先暂停后台任务减轻负载，16:19 开始切换数据库主节点，清除了积压的连接。各项服务随后陆续恢复，至 16:36 恢复完毕。</p>
+    <p>GitHub 已缩短等待数据库连接的超时时间，并降低连接重试上限。加强后台写入限流和改进故障处置流程仍在进行。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
