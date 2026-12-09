@@ -1,0 +1,29 @@
+---
+layout: "default"
+report_id: "spotify-2026-09-29-login-replica-reconciliation"
+title: "部署系统反复缩减登录服务副本，令牌补发又压垮剩余实例"
+company: "Spotify"
+kind: "事故复盘"
+incident_date: "2026-09-29"
+date_sort: "2026-09-29"
+date_unknown: false
+source_url: "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/"
+facts:
+  root_category: 配置/变更错误
+  root_categories: [配置/变更错误]
+  trigger_type: 代码发布/升级
+  trigger_types: [代码发布/升级]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>9 月 29 日 13:45 UTC，Spotify 的错误开始增加。负责保持登录状态的服务失去容量后，部分用户无法加载内容或播放音乐。13:57 登录系统告警，值班人员在 14:04 定位到具体服务。</p>
+    <p>两项发布碰到了一起：一项将工作负载从 Kubernetes Deployment 迁到 Argo Rollout，另一项改了 Argo CD 比对配置时忽略的字段。对使用 Rollout 且设有测试环境的服务，副本数被纳入同步，每次同步都会把自动伸缩器管理的副本数压回最小值。积压的客户端开始补领访问令牌，剩余实例随之过载，第一次手动扩容也没能接住流量。恢复初期，登录系统处理的流量达到故障前的约 200 倍。</p>
+    <p>到 16:30 左右，多数区域恢复。一个欧洲区域的客户端集中回流，又压垮了认证之后的后端服务。团队继续扩充资源、修复下游，直到 19:34 才全面恢复。事后，Spotify 简化了暂停自动部署的操作，并计划加强对意外缩容的防护。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
