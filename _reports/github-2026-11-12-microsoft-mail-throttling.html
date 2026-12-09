@@ -1,0 +1,30 @@
+---
+layout: "default"
+report_id: "github-2026-11-12-microsoft-mail-throttling"
+title: "微软收件限流使 GitHub 共用投递队列积压"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-12"
+date_sort: "2026-11-12"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/nwbjzl7nfrc2"
+incident_id: "nwbjzl7nfrc2"
+facts:
+  root_category: 依赖故障
+  root_categories: [依赖故障]
+  trigger_type: 硬件或外部依赖故障
+  trigger_types: [硬件或外部依赖故障]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 12 日 18:30 UTC 起，使用微软托管邮箱的用户收到 GitHub 登录验证码、注册确认信、密码重置邮件和通知时出现延迟，部分邮件未收到。GitHub 在 19:36 通报开始调查。事故期间，约 18% 的登录验证尝试和 59% 的注册验证步骤未完成。</p>
+    <p>微软邮件服务器限制了来自 GitHub 主投递服务器的入站连接。发往微软的邮件留在共享队列里，占满一个投递站点的容量，也拖慢了发往其他邮箱的邮件。溢出的邮件转给备用投递商后，仍受微软限流。</p>
+    <p>团队把发往微软的流量单独引向备用投递商，腾出共享队列。该站点对其他邮箱的投递延迟持续到 22:10。随着微软放宽限流、积压消退，团队逐步切回流量，影响窗口在次日 00:05 结束。GitHub 正在分隔验证邮件和批量通知队列，并增加低优先级流量熔断及按收件服务商统计的延迟告警。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
