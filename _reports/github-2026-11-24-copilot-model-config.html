@@ -1,0 +1,42 @@
+---
+layout: "default"
+report_id: "github-2026-11-24-copilot-model-config"
+title: "账户级配置让 Copilot 补全模型在各区域反复崩溃"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-24"
+date_sort: "2026-11-24"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/m0wx9qml7yjh"
+incident_id: "m0wx9qml7yjh"
+facts:
+  root_category: 配置/变更错误
+  root_categories: [配置/变更错误]
+  trigger_type: 配置推送
+  trigger_types: [配置推送]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 24 日 23:10 UTC 起，部分开发者在 IDE 中收不到行内代码补全和下一处编辑建议。两类请求合计，故障期间平均失败率为 34.2%，峰值为 51.6%。</p>
+    <p>一次账户级配置变更与提供这两项功能的定制模型不兼容。各区域受影响的模型后端反复崩溃、重启，无法接受请求。GitHub 在 25 日 00:08 通报正在调查服务性能异常，00:36 开始回滚配置。</p>
+    <p>01:05，请求错误率已降至 1% 以下；到 01:15，所有区域恢复正常。事后，GitHub 已将配置验证和发布细化到单个部署，可以先选定部署验证，再扩大范围。</p>
+    <h2>事故时间线</h2>
+    <p>时间口径：UTC；公开通报不等同于首次检出。未披露的时刻不作推算。</p>
+    <table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody>
+      <tr><td>11-24 23:10</td><td>部分代码补全与编辑建议请求开始失败。</td></tr>
+      <tr><td>11-25 00:08</td><td>公开通报调查服务性能异常。</td></tr>
+      <tr><td>00:36</td><td>开始回滚账户级配置。</td></tr>
+      <tr><td>01:05</td><td>请求错误率降至 1% 以下。</td></tr>
+      <tr><td>01:15</td><td>所有区域恢复正常。</td></tr>
+      <tr><td>事后</td><td>将配置验证和发布粒度细化至单个部署。</td></tr>
+    </tbody></table>
+    <h2>配置发布的隔离边界</h2><p>各区域模型后端共享账户级配置这一控制面故障域，区域冗余无法抵御同时激活的不兼容配置。反复重启无法消除共同读取的错误输入。细化到单个部署验证，可在扩大范围前发现兼容性问题。</p><p>验证应覆盖实际模型启动和请求处理、回滚后恢复，而不只检查配置语法。具体不兼容字段未披露，不能推断模型内部崩溃机制。</p>
+    <p>机制分析依据既有核对记录；推导和建议并非厂商确认事实。本次未重新取得完整原文。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
