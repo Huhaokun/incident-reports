@@ -1,0 +1,43 @@
+---
+layout: "default"
+report_id: "github-2026-11-25-copilot-mai-code-2-overload"
+title: "提示词无法复用缓存，Copilot 的 MAI Code 2 处理容量被耗尽"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-25"
+date_sort: "2026-11-25"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/189rrqcfhc75"
+incident_id: "189rrqcfhc75"
+facts:
+  root_category: 容量/资源耗尽
+  root_categories: [容量/资源耗尽]
+  trigger_type: 流量突增/攻击
+  trigger_types: [流量突增/攻击]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 25 日 11:34 至 11:54 UTC，Copilot 用户向 MAI Code 2 发出的请求平均有 15.6% 失败，峰值为 33.3%。异常流量成批到达，其中的提示词无法利用缓存数据，所需处理量超过可用容量，其他模型未受影响。</p>
+    <p>到 11:55，错误率已回到正常水平。11:58 的公开通报记录了性能下降的反馈，并建议受影响用户切换模型。当天另有三段错误率升高的时段，分别为 08:41–09:05、12:29–12:39 和 15:49–16:09 UTC，均未计入上述失败率。</p>
+    <p>事后，GitHub 已对异常用量增加限制、扩充处理容量，并在容量规划中留出更多余量。用于更早发现此类过载的告警仍在建设中。</p>
+    <h2>事故时间线</h2>
+    <p>时间口径：2026-11-25，UTC；公开通报不等同于首次检出。未披露的时刻不作推算。</p>
+    <table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody>
+      <tr><td>08:41–09:05</td><td>第一段额外错误率升高窗口。</td></tr>
+      <tr><td>11:34–11:54</td><td>主影响窗口；异常提示词无法复用缓存，处理容量不足。</td></tr>
+      <tr><td>11:55</td><td>错误率回归正常；具体处置未披露。</td></tr>
+      <tr><td>11:58</td><td>公开通报性能下降反馈，建议切换模型。</td></tr>
+      <tr><td>12:29–12:39</td><td>第二段额外错误率升高窗口。</td></tr>
+      <tr><td>15:49–16:09</td><td>第三段额外错误率升高窗口。</td></tr>
+      <tr><td>事后</td><td>增加异常用量限制、扩容及容量余量；告警仍在建设。</td></tr>
+    </tbody></table>
+    <h2>缓存命中率决定有效容量</h2><p>若缓存命中率为 h，命中与未命中的平均处理成本分别为 c_hit 和 c_miss，则平均成本为 h×c_hit+(1−h)×c_miss。命中率下降可使相同请求速率产生更高资源需求。这是概念模型，并非 GitHub 披露的缓存实现或 GPU 数据。</p><p>容量规划应考虑低命中率与突发流量组合，监控请求量之外的实际处理成本、命中率、排队和拒绝率。主窗口恢复方式未披露，不能将事后扩容当作当场恢复手段。</p>
+    <p>机制分析依据既有核对记录；推导和建议并非厂商确认事实。本次未重新取得完整原文。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
