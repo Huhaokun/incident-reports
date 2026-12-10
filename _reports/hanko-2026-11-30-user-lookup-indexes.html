@@ -1,0 +1,42 @@
+---
+layout: "default"
+report_id: "hanko-2026-11-30-user-lookup-indexes"
+title: "认证请求扫了两张表，Hanko 的健康探针却一直正常"
+company: "Hanko"
+kind: "事故复盘"
+incident_date: "2026-11-30"
+date_sort: "2026-11-30"
+date_unknown: false
+source_url: "https://www.hanko.io/blog/hanko-cloud-incident-postmortem-for-november-30-2026"
+incident_id: "3989"
+facts:
+  root_category: 数据库/存储
+  root_categories: [数据库/存储]
+  trigger_type: 流量突增/攻击
+  trigger_types: [流量突增/攻击]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 30 日 13:58 UTC，流量升高后，Hanko Cloud 的登录、注册和会话校验等操作变慢，有客户的用户无法登录。状态页探针一直正常：它只从一张小表读取签名密钥，没有走加载用户资料的路径。内部监控也没告警，团队直到 14:17 接到客户报告才开始调查。</p>
+    <p>加载用户资料时，PostgreSQL 需要按 user_id 查找邮箱和 WebAuthn 凭据。邮箱表缺少该列的索引，凭据表虽有复合索引，但首列是 id。两条查询都执行顺序扫描，流量上涨使它们成为数据库 CPU 的主要消耗者。</p>
+    <p>14:47，流量回落，数据库 CPU 和服务性能随之恢复。团队在恢复后才定位两条慢查询。次日 09:41，团队为它们及同一路径上的另外四处查询共补了六个索引。团队正在补充 API 延迟和数据库 CPU 告警，能覆盖实际登录路径的合成探针仍是备选方案。</p>
+    <h2>事故时间线</h2>
+    <p>时间口径：UTC；公开通报不等同于首次检出。未披露的时刻不作推算。</p>
+    <table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody>
+      <tr><td>11-30 13:58</td><td>流量上升，认证路径性能下降；状态页探针仍正常。</td></tr>
+      <tr><td>11-30 14:17</td><td>接到客户报告，开始调查。</td></tr>
+      <tr><td>11-30 14:47</td><td>流量回落，数据库 CPU 与业务性能恢复。</td></tr>
+      <tr><td>恢复后</td><td>定位两条慢查询，确认索引缺失或不适用。</td></tr>
+      <tr><td>12-01 09:41</td><td>部署六个新增索引。</td></tr>
+      <tr><td>事后</td><td>补充 API 延迟与数据库 CPU 告警；完整登录合成探针仍为备选方案。</td></tr>
+    </tbody></table>
+    <h2>查询成本与健康探针的覆盖边界</h2><p>具体字段为 emails.user_id 与 webauthn_credentials.user_id。前者缺少索引，后者位于以 id 为首列的复合索引中，实际查询执行顺序扫描。流量上涨增加扫描次数，表增长也可能增加单次扫描成本；应结合执行计划、调用次数及 CPU 验证，但现有材料未披露扫描行数。</p><p>/status 只读取签名密钥，不能代表完整认证路径。应分别观测业务操作成功率、延迟、数据库资源和受控合成登录。事故当天因流量回落恢复，次日补索引才是机制修复；两者不能混为一谈。<a href="https://github.com/teamhanko/hanko/commit/231f678f5818c0bc5327dac1d9f5eba64c80b718">关联修复提交</a>。</p>
+    <p>机制分析依据既有核对记录；推导和建议并非厂商确认事实。本次未重新取得完整原文。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
