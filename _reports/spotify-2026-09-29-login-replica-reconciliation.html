@@ -1,0 +1,47 @@
+---
+layout: "default"
+report_id: "spotify-2026-09-29-login-replica-reconciliation"
+title: "部署系统反复缩减登录服务副本，令牌补发又压垮剩余实例"
+company: "Spotify"
+kind: "事故复盘"
+incident_date: "2026-09-29"
+date_sort: "2026-09-29"
+date_unknown: false
+source_url: "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/"
+facts:
+  root_category: 配置/变更错误
+  root_categories: [配置/变更错误]
+  trigger_type: 代码发布/升级
+  trigger_types: [代码发布/升级]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>9 月 29 日 13:45 UTC，Spotify 的错误开始增加。负责保持登录状态的服务失去容量后，部分用户无法加载内容或播放音乐。13:57 登录系统告警，值班人员在 14:04 定位到具体服务。</p>
+    <p>两项发布碰到了一起：一项将工作负载从 Kubernetes Deployment 迁到 Argo Rollout，另一项改了 Argo CD 比对配置时忽略的字段。对使用 Rollout 且设有测试环境的服务，副本数被纳入同步，每次同步都会把自动伸缩器管理的副本数压回最小值。积压的客户端开始补领访问令牌，剩余实例随之过载，第一次手动扩容也没能接住流量。恢复初期，登录系统处理的流量达到故障前的约 200 倍。</p>
+    <p>到 16:30 左右，多数区域恢复。一个欧洲区域的客户端集中回流，又压垮了认证之后的后端服务。团队继续扩充资源、修复下游，直到 19:34 才全面恢复。事后，Spotify 简化了暂停自动部署的操作，并计划加强对意外缩容的防护。</p>
+    <h2>事故时间线</h2>
+    <p>时间口径：2026-09-29，UTC；公开通报不等同于首次检出。未披露的时刻不作推算。</p>
+    <table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody>
+      <tr><td>13:45</td><td>错误率开始增加，登录服务容量下降。</td></tr>
+      <tr><td>13:57</td><td>登录系统告警。</td></tr>
+      <tr><td>14:04</td><td>值班人员定位受影响的登录服务。</td></tr>
+      <tr><td>处置期间（时刻未披露）</td><td>首次手动扩容未能承接积压请求；恢复初期登录流量约为故障前 200 倍。</td></tr>
+      <tr><td>约 16:30</td><td>多数区域恢复；随后一个欧洲区域的客户端回流导致下游服务过载。</td></tr>
+      <tr><td>19:34</td><td>全面恢复。</td></tr>
+      <tr><td>事后</td><td>简化暂停自动部署的操作；计划加强意外缩容防护。</td></tr>
+    </tbody></table>
+    <h2>两个控制回路争夺副本数</h2>
+    <p>自动伸缩器根据负载调整运行容量，GitOps 控制器则持续使实际状态与声明配置对齐。两者必须明确副本数字段的所有权；若同步反复覆盖运行时的扩容结果，自动伸缩就无法持续生效。收集文档中的原文摘录明确提及 minReplicas，但没有足够证据确定实际写入的 Kubernetes 字段和补丁形式。两个独立发布的组合才是本案的关键，单独验证各项变更不能保证组合行为安全。</p>
+    <h2>恢复风暴与二次过载</h2>
+    <p>登录服务恢复时既要处理正常请求，也要处理故障期间积压的令牌补发。若正常流量为 λ、额外补发速率为 r、有效处理容量为 μ，则只有 μ 大于 λ+r 时，积压才有机会持续消退。公开记录中的约 200 倍是恢复初期处理流量，不是已测得的重试倍率或副本需求。欧洲区域随后出现的下游过载说明，上游恢复本身会改变下游的负载分布。</p>
+    <h2>工程启发</h2>
+    <p>可复用的失效模式为控制回路冲突、恢复风暴和级联过载。测试应覆盖持续负载下的扩容与 GitOps 同步同时执行、暂停自动部署、区域分批恢复及下游容量验证。限流与随机退避是可考虑的设计措施，不代表 Spotify 已实施这些措施。现有材料未给出客户端重试参数或各区域容量，不能量化各机制的独立贡献。</p>
+    <p>以上为依据既有核对记录及收集文档进行的机制分析，本次未重新取得完整厂商原文。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
