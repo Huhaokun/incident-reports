@@ -1,0 +1,42 @@
+---
+layout: "default"
+report_id: "github-2026-11-12-microsoft-mail-throttling"
+title: "微软收件限流使 GitHub 共用投递队列积压"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-12"
+date_sort: "2026-11-12"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/nwbjzl7nfrc2"
+incident_id: "nwbjzl7nfrc2"
+facts:
+  root_category: 依赖故障
+  root_categories: [依赖故障]
+  trigger_type: 硬件或外部依赖故障
+  trigger_types: [硬件或外部依赖故障]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 12 日 18:30 UTC 起，使用微软托管邮箱的用户收到 GitHub 登录验证码、注册确认信、密码重置邮件和通知时出现延迟，部分邮件未收到。GitHub 在 19:36 通报开始调查。事故期间，约 18% 的登录验证尝试和 59% 的注册验证步骤未完成。</p>
+    <p>微软邮件服务器限制了来自 GitHub 主投递服务器的入站连接。发往微软的邮件留在共享队列里，占满一个投递站点的容量，也拖慢了发往其他邮箱的邮件。溢出的邮件转给备用投递商后，仍受微软限流。</p>
+    <p>团队把发往微软的流量单独引向备用投递商，腾出共享队列。该站点对其他邮箱的投递延迟持续到 22:10。随着微软放宽限流、积压消退，团队逐步切回流量，影响窗口在次日 00:05 结束。GitHub 正在分隔验证邮件和批量通知队列，并增加低优先级流量熔断及按收件服务商统计的延迟告警。</p>
+    <h2>事故时间线</h2>
+    <p>时间口径：UTC；公开通报不等同于首次检出。未披露的时刻不作推算。</p>
+    <table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody>
+      <tr><td>11-12 18:30</td><td>微软收件限流，邮件积压开始影响投递。</td></tr>
+      <tr><td>11-12 19:36</td><td>GitHub 公开通报开始调查。</td></tr>
+      <tr><td>处置期间（时刻未披露）</td><td>将微软流量单独引向备用投递商，释放共享队列。</td></tr>
+      <tr><td>11-12 22:10</td><td>该站点对其他邮箱的投递延迟结束。</td></tr>
+      <tr><td>11-13 00:05</td><td>微软放宽限流、积压消退并逐步切回流量，影响窗口结束。</td></tr>
+      <tr><td>事后</td><td>推进邮件队列隔离、低优先级熔断与按收件服务商监控。</td></tr>
+    </tbody></table>
+    <h2>共享队列与共同故障域</h2><p>单一收件方限流使其邮件积压占用共享站点容量，其他收件方虽未被微软限流也受到牵连。属于共享资源饱和，不能据此认定严格 FIFO 意义上的队首阻塞。备用投递商仍依赖微软这一共同下游，切换供应商并不等于消除故障域。</p><p>将微软流量单独引向备用路径首先释放共享容量，而非立刻恢复微软投递。按收件方和业务优先级隔离队列、并发预算及告警可保护关键验证邮件；具体实现未披露。恢复验证应分别观察其他收件方、微软积压及正常路由恢复。</p>
+    <p>机制分析依据既有核对记录；推导和建议并非厂商确认事实。本次未重新取得完整原文。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
