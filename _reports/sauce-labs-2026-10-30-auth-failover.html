@@ -1,0 +1,41 @@
+---
+layout: "default"
+report_id: "sauce-labs-2026-10-30-auth-failover"
+title: "认证服务过载后，Sauce Labs 手动切换恢复登录"
+company: "Sauce Labs"
+kind: "事故复盘"
+incident_date: "2026-10-30"
+date_sort: "2026-10-30"
+date_unknown: false
+source_url: "https://status.saucelabs.com/incidents/750lg1g033w8"
+incident_id: "750lg1g033w8"
+facts:
+  root_category: 容量/资源耗尽
+  root_categories: [容量/资源耗尽]
+  trigger_type: 代码发布/升级
+  trigger_types: [代码发布/升级]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>10 月 30 日 14:37 至 14:53 UTC，Sauce Labs 美国西部区域的用户登录控制台时，部分请求变慢或失败。一次发布使认证服务过载，但过载时的服务状态没有触发自动故障切换。</p>
+    <p>团队手动切换了认证服务，登录在 16 分钟后恢复。15:07 的首次公开通报发出时，团队已经完成处置、进入观察。事后，Sauce Labs 调整了认证服务的发布方式。</p>
+    <h2>事故时间线</h2>
+    <p>时间口径：2026-10-30，UTC；公开通报不等同于首次检出。未披露的时刻不作推算。</p>
+    <table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody>
+      <tr><td>14:37</td><td>认证服务过载，部分美国西部用户登录变慢或失败；自动故障切换未触发。</td></tr>
+      <tr><td>处置期间（时刻未披露）</td><td>团队手动执行认证服务切换。</td></tr>
+      <tr><td>14:53</td><td>登录恢复，用户影响窗口结束。</td></tr>
+      <tr><td>15:07</td><td>首次公开通报，此时已进入观察阶段。</td></tr>
+      <tr><td>15:52</td><td>状态页发布解决通报。</td></tr>
+      <tr><td>事后</td><td>调整认证服务发布方式。</td></tr>
+    </tbody></table>
+    <h2>过载时健康判定的边界</h2><p>认证服务已无法正常承接部分请求，但未触发自动切换，直到人工切换才恢复。这类 fail-slow 情况不同于进程完全退出。公开记录未披露自动切换条件，不能断言具体探针缺陷。</p><p>演练应覆盖过载、局部错误、响应缓慢及备用容量，并验证切换抑制抖动的机制；这些属于设计启发，不是厂商已确认措施。</p>
+    <p>机制分析依据既有核对记录；推导和建议并非厂商确认事实。本次未重新取得完整原文。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
