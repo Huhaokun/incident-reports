@@ -1,0 +1,42 @@
+---
+layout: "default"
+report_id: "github-2026-11-29-actions-redis-failover"
+title: "编排工作流的 Redis 节点失去响应，GitHub Actions 运行失败或延迟"
+company: "GitHub"
+kind: "事故复盘"
+incident_date: "2026-11-29"
+date_sort: "2026-11-29"
+date_unknown: false
+source_url: "https://www.githubstatus.com/incidents/0fj57jwq889s"
+incident_id: "0fj57jwq889s"
+facts:
+  root_category: 依赖故障
+  root_categories: [依赖故障]
+  trigger_type: 无法判断
+  trigger_types: [无法判断]
+---
+<article class="post report">
+  <header class="post-header">
+    <a href="{{ '/' | relative_url }}">返回档案</a>
+    <p>{{ page.company | escape }} · {{ page.incident_date | escape }} · {{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    <p>11 月 29 日 03:01 至 03:32 UTC，GitHub Actions 有 5% 的工作流运行未能在五分钟内启动，另一个指标是 2% 的运行因基础设施错误失败。03:22，GitHub 通报正在调查 Actions 性能下降。</p>
+    <p>一个负责编排工作流的 Redis 集群节点失去响应，连已经开始的工作流也受到影响。团队对节点执行故障切换，工作流约在 03:32 恢复运行，03:42 进入稳定性观察。</p>
+    <p>节点失去响应的诱因仍由 GitHub 与服务商调查。GitHub 正在推进一项长期改动，把运行中的工作流所需数据迁到更持久的存储，以便缓存节点失效时更快切换。</p>
+    <h2>事故时间线</h2>
+    <p>时间口径：2026-11-29，UTC；公开通报不等同于首次检出。未披露的时刻不作推算。</p>
+    <table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody>
+      <tr><td>03:01</td><td>Actions 工作流启动延迟及基础设施错误开始出现。</td></tr>
+      <tr><td>03:22</td><td>GitHub 公开通报调查性能下降。</td></tr>
+      <tr><td>处置期间（时刻未披露）</td><td>对失去响应的 Redis 节点执行故障切换。</td></tr>
+      <tr><td>约 03:32</td><td>工作流恢复运行。</td></tr>
+      <tr><td>03:42</td><td>进入稳定性观察。</td></tr>
+      <tr><td>事后</td><td>继续调查节点失效诱因；推进在途工作流状态向持久存储迁移。</td></tr>
+    </tbody></table>
+    <h2>缓存承载关键编排状态</h2><p>节点不可用影响在途工作流，而非只影响新任务；官方计划迁移在途工作流所需数据至更持久存储，说明这部分数据影响编排恢复能力。具体持久化配置与切换协议未披露。</p><p>设计上应区分可重算缓存与必须保留的控制状态，验证节点无响应后的重放、重复执行与恢复时长。启动延迟与基础设施错误是不同指标，不能相加。</p>
+    <p>机制分析依据既有核对记录；推导和建议并非厂商确认事实。本次未重新取得完整原文。</p>
+    <p><a href="{{ page.source_url | escape }}">厂商原文</a></p>
+  </div>
+</article>
